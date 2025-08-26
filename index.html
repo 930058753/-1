@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>贪吃蛇游戏</h1>
+            <div class="score-container">
+                <span>分数: </span>
+                <span id="score">0</span>
+            </div>
+            <button id="show-history" class="history-btn" title="查看历史分数">📊 历史分数</button>
+        </div>
+        
+        <div class="history-scores" id="history-scores-panel" style="display: none;">
+            <div class="history-header">
+                <h3>历史分数记录</h3>
+                <div class="history-actions">
+                    <button id="clear-history" title="清空历史记录">🗑️ 清空</button>
+                    <button id="close-history" title="关闭">✖️ 关闭</button>
+                </div>
+            </div>
+            <div id="scores-list" class="scores-list">
+                <div class="no-scores">暂无历史记录</div>
+            </div>
+        </div>
+        
+        <canvas id="game-board" width="400" height="400"></canvas>
+        
+        <div class="controls">
+            <button id="start-btn">开始游戏</button>
+            <button id="pause-btn">暂停</button>
+            <button id="restart-btn">重新开始</button>
+        </div>
+        
+        <div class="speed-control">
+            <label for="speed-slider">🚀 速度控制: <span id="speed-value">7</span></label>
+            <input type="range" id="speed-slider" min="1" max="15" value="7" class="slider">
+            <div class="speed-hints">
+                <span class="hint">慢</span>
+                <span class="hint">快</span>
+            </div>
+        </div>
+        
+        <div class="game-instructions">
+            <h2>游戏说明</h2>
+            <p>使用键盘方向键（↑ ↓ ← →）控制蛇的移动方向</p>
+            <p>吃到食物可以增加分数和蛇的长度</p>
+            <p>使用速度滑块调整蛇的移动速度</p>
+            <p>撞到墙壁或自己的身体游戏结束</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
